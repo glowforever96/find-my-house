@@ -336,10 +336,14 @@ export default function Home() {
       </header>
 
       <div className="max-w-screen-2xl mx-auto px-4 py-4">
-        <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] xl:grid-cols-[360px_1fr] gap-4 h-[calc(100vh-5rem)]">
-          {/* 왼쪽 패널: 구별 시세 정보 */}
-          <div className="flex flex-col gap-3 overflow-hidden">
-            {/* 구 요약 카드 */}
+        {/*
+          모바일: 1열, order로 순서 제어 (구요약 → 지도 → 단지탭 → 구현황)
+          데스크탑: 2열 그리드, col-2가 row-span-2로 지도+구현황 차지
+        */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr] xl:grid-cols-[360px_1fr] lg:grid-rows-[auto_1fr] lg:h-[calc(100vh-5rem)]">
+
+          {/* [모바일 order-1 / 데스크탑 col-1 row-1] 구 요약 카드 */}
+          <div className="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
             <DistrictSummary
               district={currentDistrict}
               avgPrice={avgPrice}
@@ -352,9 +356,11 @@ export default function Home() {
               )}
               isLoading={isComplexLoading}
             />
+          </div>
 
-            {/* 단지 목록 / 매물 목록 탭 */}
-            <Tabs defaultValue="complexes" className="flex-1 flex flex-col min-h-0">
+          {/* [모바일 order-3 / 데스크탑 col-1 row-2] 단지 목록 / 매물 목록 탭 */}
+          <div className="order-3 lg:order-none lg:col-start-1 lg:row-start-2 flex flex-col lg:overflow-hidden lg:min-h-0">
+            <Tabs defaultValue="complexes" className="flex-1 flex flex-col lg:min-h-0">
               <TabsList className="grid grid-cols-2 shrink-0">
                 <TabsTrigger value="complexes" className="text-sm">
                   단지 목록
@@ -377,7 +383,7 @@ export default function Home() {
               {/* 단지 목록 탭 */}
               <TabsContent
                 value="complexes"
-                className="flex-1 overflow-y-auto mt-2 min-h-0"
+                className="lg:flex-1 overflow-y-auto mt-2 lg:min-h-0 max-h-[60vh] lg:max-h-none"
               >
                 {isComplexLoading ? (
                   <div className="space-y-3">
@@ -445,7 +451,7 @@ export default function Home() {
               {/* 매물 목록 탭 */}
               <TabsContent
                 value="articles"
-                className="flex-1 overflow-y-auto mt-2 min-h-0"
+                className="lg:flex-1 overflow-y-auto mt-2 lg:min-h-0 max-h-[60vh] lg:max-h-none"
               >
                 {selectedComplex ? (
                   <>
@@ -491,10 +497,10 @@ export default function Home() {
             </Tabs>
           </div>
 
-          {/* 오른쪽: 지도 + 구별 시세 테이블 */}
-          <div className="flex flex-col gap-3 min-h-0">
+          {/* [모바일 order-2 / 데스크탑 col-2 row-span-2] 지도 + 구별 시세 테이블 */}
+          <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 flex flex-col gap-3 lg:min-h-0">
             {/* 지도 영역 */}
-            <div className="flex-1 min-h-0 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+            <div className="h-64 lg:flex-1 lg:min-h-0 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
               <SeoulMap
                 districts={mapDistrictData}
                 selectedDistrict={selectedCortarNo}
